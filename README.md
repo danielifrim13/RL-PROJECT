@@ -31,6 +31,13 @@ same seeds to 500 updates changed P's own test RMSE only slightly and uncertainl
 stayed positive at 150, 300 and 500 updates at both B = 12 and B = 24. The pilot discrepancy
 remains unresolved without the starter archive; P's learning rate is a plausible contributor.
 
+**Extension (exploratory).** A small neural network policy and a wider hyperparameter search were
+added at B = 12 and scored on 2,000 new test tables. H1 and H2 stay positive for the original
+linear, the retuned linear and the neural policies. The network's prediction error at the
+training noise is 0.681 against 0.742 for the original linear P (−0.061 [−0.070, −0.053]), and
+unlike the linear P it keeps an advantage at doubled noise. For grouping at doubled noise, the
+network cannot be separated from uncertainty sampling (+0.004 [−0.014, +0.020] ARI).
+
 ## Setup
 
 Python 3.12 with the pinned NumPy and Matplotlib versions:
@@ -84,6 +91,19 @@ refuses to resume when the configuration or the source run's files changed, and 
 output inside the source run. A resumed run is bit-identical to an uninterrupted one (tested;
 `--stop-at-update N` interrupts every trajectory at update N).
 
+### Neural network and wider tuning (exploratory; reads `runs/full`, writes elsewhere)
+
+```bash
+python extension.py --config configs/extension_smoke.json --out runs/extension_smoke              # quick check
+python extension.py --config configs/extension_v1.json --out runs/extension_v1 --workers 8        # tuning, training, test
+python tools/extension_figures.py                                                                 # report figure
+```
+
+`extension.py` compares the linear policy with a one-hidden-layer tanh network under the same
+features, rewards and REINFORCE learner. It searches learning rate, entropy bonus, tables per
+update, training length and hidden size (112 settings x 3 seeds), selects on the validation tables
+only, saves the choices, trains ten new runs per choice and scores everything on new test tables.
+
 ## Files
 
 | File | Role |
@@ -96,8 +116,10 @@ output inside the source run. A resumed run is bit-identical to an uninterrupted
 | `configs/smoke.json`, `configs/full.json` | The two profiles. |
 | `audit.py`, `pilot_check.py` | Read-only audit of a finished run; exploratory pilot-discrepancy factor check. |
 | `convergence.py`, `convergence_analysis.py`, `configs/convergence_*.json` | Longer-training follow-up runner and its analysis-only regeneration. |
+| `extension.py`, `test_extension.py`, `configs/extension_*.json` | Neural network policy and wider tuning, its 6 tests and its two profiles. |
 | `tools/hash_tree.py`, `tools/compare_checkpoints.py` | File-hash snapshots / comparison; checkpoint equality of two follow-up runs. |
 | `tools/report_figures.py` | Redraws the report's figures in `docs/report_figures/` from a finished run. |
+| `tools/extension_figures.py` | Draws the report's neural network figure. |
 | `docs/` | Findings write-up, update report and report figures. |
 
 ## Run directory contents

@@ -1,0 +1,62 @@
+{
+  "label": "EXPLORATORY EXTENSION: neural policy and wider tuning",
+  "root_seed": 20261214,
+  "budget": 12,
+  "checkpoints": [
+    150,
+    300,
+    500
+  ],
+  "screening_seeds": 3,
+  "final_seeds": 10,
+  "validation_matrices": 512,
+  "test_ids": [
+    1000,
+    3000
+  ],
+  "heuristic_streams": 10,
+  "bootstrap_draws": 5000,
+  "search": {
+    "linear": {
+      "hidden": [
+        0
+      ],
+      "lr": [
+        0.01,
+        0.04,
+        0.08,
+        0.12,
+        0.25,
+        0.5
+      ],
+      "entropy": [
+        0.0,
+        0.003
+      ],
+      "episodes": [
+        64,
+        128
+      ]
+    },
+    "mlp": {
+      "hidden": [
+        8,
+        32
+      ],
+      "lr": [
+        0.003,
+        0.01,
+        0.03,
+        0.1
+      ],
+      "entropy": [
+        0.0,
+        0.003
+      ],
+      "episodes": [
+        64,
+        128
+      ]
+    }
+  }
+}
