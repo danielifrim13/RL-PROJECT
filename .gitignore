@@ -1,0 +1,5 @@
+# Generated run outputs (arrays, caches, figures) stay out of Git; regenerate with study.py
+runs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

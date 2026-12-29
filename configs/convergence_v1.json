@@ -1,0 +1,19 @@
+{
+  "profile": "convergence",
+  "label": "EXPLORATORY FOLLOW-UP (convergence_v1)",
+  "source_run": "runs/full",
+  "expected_source_config_hash": "7a9c11777683b7dc9427f9d5",
+  "budgets": [12, 24],
+  "final_seeds": 10,
+  "updates": 500,
+  "checkpoints": [150, 300, 500],
+  "validation_every": 25,
+  "episodes_per_update": 64,
+  "test_scenarios": {"sigma0.4": {"sigma": 0.4, "strength": 0.8, "nuisance": 0.0},
+                     "sigma0.8": {"sigma": 0.8, "strength": 0.8, "nuisance": 0.0}},
+  "bootstrap_draws": 5000,
+  "interval": 0.95,
+  "lr_check": {"budget": 24, "objective": "rmse", "rates": [0.005, 0.01, 0.02], "screening_seeds": 3},
+  "validation_matrices": null,
+  "test_matrices": null
+}

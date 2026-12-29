@@ -1,0 +1,40 @@
+{
+  "profile": "smoke",
+  "label": "SMOKE TEST - pipeline check only, not study results",
+  "root_seed": 20261214,
+  "simulator": {
+    "user_sd": 1.2,
+    "group_strength": 0.8,
+    "sigma_train": 0.4
+  },
+  "estimator": {
+    "ridge": 1.0,
+    "features": ["n_row_over_3", "count_col_over_4", "row_std", "abs_w", "abs_v", "abs_d", "log1p_L", "U"]
+  },
+  "budgets": [6],
+  "primary_budget": 6,
+  "learning_rates": [0.04, 0.12],
+  "screening_seeds": 1,
+  "final_seeds": 2,
+  "updates": 4,
+  "episodes_per_update": 8,
+  "adam": {"beta1": 0.9, "beta2": 0.999, "eps": 1e-08},
+  "validation_matrices": 16,
+  "test_matrices": 24,
+  "heuristic_streams": 2,
+  "bootstrap_draws": 100,
+  "primary_interval": 0.975,
+  "exploratory_interval": 0.95,
+  "test_scenarios": {
+    "sigma0.4": {"sigma": 0.4, "strength": 0.8, "nuisance": 0.0},
+    "sigma0.8": {"sigma": 0.8, "strength": 0.8, "nuisance": 0.0}
+  },
+  "ablations": {
+    "noU": {"drop_features": ["U"]},
+    "ridge2": {"ridge": 2.0}
+  },
+  "controls": {
+    "s0": {"sigma": 0.4, "strength": 0.0, "nuisance": 0.0},
+    "nuisance": {"sigma": 0.4, "strength": 0.8, "nuisance": 0.6}
+  }
+}
