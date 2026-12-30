@@ -1,0 +1,38 @@
+{
+  "label": "SMOKE TEST, not a result",
+  "root_seed": 20261214,
+  "budget": 12,
+  "checkpoints": [
+    4,
+    8
+  ],
+  "screening_seeds": 2,
+  "final_seeds": 10,
+  "validation_matrices": 32,
+  "test_ids": [
+    1000,
+    1040
+  ],
+  "bootstrap_draws": 200,
+  "episodes": 16,
+  "minibatch": 32,
+  "steps_per_iteration": 8,
+  "replay_iterations": 4,
+  "epsilon_end": 0.05,
+  "epsilon_iterations": 4,
+  "search": {
+    "hidden": [
+      8
+    ],
+    "lr": [
+      0.001,
+      0.01
+    ],
+    "gamma": [
+      0.9
+    ],
+    "sync": [
+      2
+    ]
+  }
+}

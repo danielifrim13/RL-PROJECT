@@ -1,0 +1,44 @@
+{
+  "label": "EXPLORATORY COMPARISON: DQN against REINFORCE",
+  "root_seed": 20261214,
+  "budget": 12,
+  "checkpoints": [
+    150,
+    300,
+    500
+  ],
+  "screening_seeds": 3,
+  "final_seeds": 10,
+  "validation_matrices": 512,
+  "test_ids": [
+    1000,
+    3000
+  ],
+  "bootstrap_draws": 5000,
+  "episodes": 128,
+  "minibatch": 128,
+  "steps_per_iteration": 64,
+  "replay_iterations": 30,
+  "epsilon_end": 0.05,
+  "epsilon_iterations": 100,
+  "search": {
+    "hidden": [
+      8,
+      32
+    ],
+    "lr": [
+      0.0003,
+      0.001,
+      0.003,
+      0.01
+    ],
+    "gamma": [
+      0.9,
+      1.0
+    ],
+    "sync": [
+      2,
+      10
+    ]
+  }
+}

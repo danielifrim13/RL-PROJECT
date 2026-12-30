@@ -104,6 +104,33 @@ features, rewards and REINFORCE learner. It searches learning rate, entropy bonu
 update, training length and hidden size (112 settings x 3 seeds), selects on the validation tables
 only, saves the choices, trains ten new runs per choice and scores everything on new test tables.
 
+### DQN compared with REINFORCE (exploratory; reads `runs/extension_v1`, writes elsewhere)
+
+```bash
+python dqn.py --config configs/dqn_smoke.json --out runs/dqn_smoke              # quick check
+python dqn.py --config configs/dqn_v1.json --out runs/dqn_v1 --workers 10       # tuning, training, test (about 1 hour)
+```
+
+Run `extension.py` first: `dqn.py` compares its agents with the scores in `runs/extension_v1`.
+It trains a deep Q-network of the same shape (one tanh hidden layer, plus an output bias and the
+share of queries still to come as an extra input) with a replay buffer, a target network and
+epsilon-greedy exploration. It searches learning rate, hidden size, discount, target-copy interval
+and training length (32 settings x 3 seeds per goal, the same effort as for the REINFORCE network),
+selects on the validation tables only, saves the choices, trains ten new runs per goal and scores
+them on the same 2,000 test tables.
+
+| 12 queries, mean over 10 runs | Linear, original | Network, REINFORCE | Network, DQN |
+|---|---|---|---|
+| Prediction agent: RMSE, training noise (lower is better) | 0.7422 | 0.6811 | 0.6683 |
+| Prediction agent: RMSE, doubled noise | 1.2186 | 1.1842 | 1.1702 |
+| Grouping agent: ARI, training noise (higher is better) | 0.9803 | 0.9889 | 0.9869 |
+| Grouping agent: ARI, doubled noise | 0.7676 | 0.7632 | 0.7534 |
+
+DQN predicts slightly better than the REINFORCE network (difference -0.0127, 95% interval
+[-0.0201, -0.0058] at the training noise); for grouping the intervals include zero. H1 (0.0970)
+and H2 (0.0305) stay above zero. The two methods differ in more than the learning rule, so this
+compares complete methods and does not show which part caused the gain.
+
 ## Files
 
 | File | Role |
@@ -117,6 +144,7 @@ only, saves the choices, trains ten new runs per choice and scores everything on
 | `audit.py`, `pilot_check.py` | Read-only audit of a finished run; exploratory pilot-discrepancy factor check. |
 | `convergence.py`, `convergence_analysis.py`, `configs/convergence_*.json` | Longer-training follow-up runner and its analysis-only regeneration. |
 | `extension.py`, `test_extension.py`, `configs/extension_*.json` | Neural network policy and wider tuning, its 6 tests and its two profiles. |
+| `dqn.py`, `test_dqn.py`, `configs/dqn_*.json` | Deep Q-network comparison, its 6 tests and its two profiles. |
 | `tools/hash_tree.py`, `tools/compare_checkpoints.py` | File-hash snapshots / comparison; checkpoint equality of two follow-up runs. |
 | `tools/report_figures.py` | Redraws the report's figures in `docs/report_figures/` from a finished run. |
 | `tools/extension_figures.py` | Draws the report's neural network figure. |
